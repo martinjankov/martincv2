@@ -41,8 +41,13 @@ class Yoast_Schema {
 	public function add_schema( array $graph, $context ): array {
 		$graph = $this->upgrade_organization( $graph );
 
-		if ( is_front_page() ) {
+		// The Person is referenced as the author of every case study, so it
+		// has to be in the graph there too, not only on the front page.
+		if ( is_front_page() || is_singular( 'project' ) ) {
 			$graph[] = $this->get_person();
+		}
+
+		if ( is_front_page() ) {
 			$item_list = $this->get_services_item_list();
 			if ( $item_list ) {
 				$graph[] = $item_list;
@@ -82,7 +87,9 @@ class Yoast_Schema {
 		}
 
 		// FAQPage for any page containing the FAQ block (home included).
-		$faq = $this->get_faq_schema();
+		// A page may carry only one FAQPage: a service that already got one
+		// from its "Common questions" does not get a second from the block.
+		$faq = empty( $service_faq ) ? $this->get_faq_schema() : null;
 		if ( $faq ) {
 			$graph[] = $faq;
 		}
