@@ -274,4 +274,25 @@
 			margin-left: .5rem;
 		}
 	}
+
+	&__mid-cta {
+		text-align: center;
+
+		&-actions {
+			margin-top: 1.5rem;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: .75rem;
+		}
+
+		&-btn {
+			text-decoration: none;
+
+			&:focus-visible {
+				outline: 2px solid hsl(var(--primary));
+				outline-offset: 3px;
+			}
+		}
+	}
 }

@@ -70,6 +70,9 @@ foreach ( $martincv_query->posts as $martincv_project ) {
 	}
 }
 
+// Index in $martincv_rest before which the mid-list CTA is printed (null: no CTA).
+$martincv_split = count( $martincv_rest ) > 1 ? (int) ceil( count( $martincv_rest ) / 2 ) : null;
+
 $martincv_filter_terms = get_terms(
 	array(
 		'taxonomy'   => 'project_category',
@@ -160,7 +163,14 @@ $martincv_filter_terms = get_terms(
 			<?php if ( $martincv_rest ) : ?>
 				<div class="projects-archive__grid">
 					<?php
-					foreach ( $martincv_rest as $martincv_project ) :
+					foreach ( $martincv_rest as $martincv_index => $martincv_project ) :
+						if ( $martincv_index === $martincv_split ) :
+							?>
+				</div>
+				<?php get_template_part( 'template-parts/projects-mid-cta' ); ?>
+				<div class="projects-archive__grid">
+							<?php
+						endif;
 						$martincv_terms = martincv_project_terms( $martincv_project->ID );
 						$martincv_tech  = martincv_project_tech( $martincv_project->ID );
 						?>
