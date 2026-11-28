@@ -18,6 +18,20 @@
 		font-size: 1.125rem;
 		line-height: 1.625;
 		color: hsl(var(--muted-foreground));
+
+		& + & {
+			margin-top: 1rem;
+		}
+	}
+
+	&__header-btn {
+		gap: .5rem;
+		margin-top: 2rem;
+
+		&:focus-visible {
+			outline: 2px solid hsl(var(--primary));
+			outline-offset: 3px;
+		}
 	}
 
 	&__grid {

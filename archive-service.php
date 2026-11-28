@@ -34,8 +34,14 @@ $martincv_services = new WP_Query(
 			<p class="eyebrow"><?php esc_html_e( 'Services', 'martincv' ); ?></p>
 			<h1 class="services-archive__title"><?php echo esc_html( $martincv_title ? $martincv_title : post_type_archive_title( '', false ) ); ?></h1>
 			<?php if ( $martincv_intro ) : ?>
-				<p class="services-archive__intro"><?php echo esc_html( $martincv_intro ); ?></p>
+				<?php foreach ( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $martincv_intro ) ) ) as $martincv_intro_paragraph ) : ?>
+					<p class="services-archive__intro"><?php echo esc_html( $martincv_intro_paragraph ); ?></p>
+				<?php endforeach; ?>
 			<?php endif; ?>
+			<a href="<?php echo esc_url( Site_Options::get_services_cta_btn_link() ); ?>" class="btn-hero services-archive__header-btn">
+				<?php esc_html_e( 'Request a quote', 'martincv' ); ?>
+				<?php Utility::icon( 'arrow-up-right', 18 ); ?>
+			</a>
 		</header>
 
 		<?php if ( $martincv_services->have_posts() ) : ?>
