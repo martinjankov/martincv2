@@ -120,6 +120,7 @@ class Header {
 		$resume_url = \MartinCV\Site_Options::get_resume_url();
 		$cta_label  = \MartinCV\Site_Options::get_header_cta_label();
 		$cta_link   = \MartinCV\Site_Options::get_header_cta_link();
+		$show_cta   = ! $this->page_has_own_quote_button();
 		?>
 		<div class="header-actions">
 			<?php if ( $resume_url ) : ?>
@@ -132,11 +133,27 @@ class Header {
 					<span><?php esc_html_e( 'Resume', 'martincv' ); ?></span>
 				</a>
 			<?php endif; ?>
-			<a href="<?php echo esc_url( $cta_link ); ?>" class="header-cta">
-				<?php echo esc_html( $cta_label ); ?>
-			</a>
+			<?php if ( $show_cta ) : ?>
+				<a href="<?php echo esc_url( $cta_link ); ?>" class="header-cta">
+					<?php echo esc_html( $cta_label ); ?>
+				</a>
+			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Whether the current page renders its own quote button on the first screen,
+	 * in which case the header CTA is hidden to keep a single quote action.
+	 *
+	 * @return bool
+	 */
+	private function page_has_own_quote_button(): bool {
+		if ( ! is_singular( 'service' ) || ! function_exists( 'get_field' ) ) {
+			return false;
+		}
+
+		return '' !== trim( (string) get_field( 'quote_btn_text', get_queried_object_id() ) );
 	}
 
 	/**
