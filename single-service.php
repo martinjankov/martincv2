@@ -55,6 +55,9 @@ while ( have_posts() ) :
 						<?php if ( get_field( 'intro' ) ) : ?>
 							<p class="single-service__intro"><?php echo esc_html( (string) get_field( 'intro' ) ); ?></p>
 						<?php endif; ?>
+						<a href="<?php echo esc_url( (string) get_field( 'quote_btn_link' ) ? (string) get_field( 'quote_btn_link' ) : '/#contact' ); ?>" class="btn-hero single-service__quote-btn">
+							<?php echo esc_html( (string) get_field( 'quote_btn_text' ) ? (string) get_field( 'quote_btn_text' ) : __( 'Request a quote', 'martincv' ) ); ?>
+						</a>
 						<?php if ( $martincv_tags ) : ?>
 							<div class="single-service__tags">
 								<?php foreach ( $martincv_tags as $martincv_tag ) : ?>
@@ -64,7 +67,7 @@ while ( have_posts() ) :
 						<?php endif; ?>
 					</div>
 
-					<?php if ( get_field( 'timeline' ) || get_field( 'investment' ) || get_field( 'quote_btn_text' ) ) : ?>
+					<?php if ( get_field( 'timeline' ) || get_field( 'investment' ) ) : ?>
 						<aside class="card-elegant single-service__meta">
 							<?php if ( get_field( 'timeline' ) ) : ?>
 								<div class="single-service__meta-label">
@@ -79,11 +82,6 @@ while ( have_posts() ) :
 									<?php esc_html_e( 'Investment', 'martincv' ); ?>
 								</div>
 								<div class="single-service__meta-value"><?php echo esc_html( (string) get_field( 'investment' ) ); ?></div>
-							<?php endif; ?>
-							<?php if ( get_field( 'quote_btn_text' ) ) : ?>
-								<a href="<?php echo esc_url( (string) get_field( 'quote_btn_link' ) ? (string) get_field( 'quote_btn_link' ) : '/#contact' ); ?>" class="btn-hero single-service__meta-btn">
-									<?php echo esc_html( (string) get_field( 'quote_btn_text' ) ); ?>
-								</a>
 							<?php endif; ?>
 						</aside>
 					<?php endif; ?>
