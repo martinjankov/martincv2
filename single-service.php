@@ -51,7 +51,15 @@ while ( have_posts() ) :
 						<?php if ( get_field( 'tagline' ) ) : ?>
 							<p class="eyebrow single-service__tagline"><?php echo esc_html( (string) get_field( 'tagline' ) ); ?></p>
 						<?php endif; ?>
-						<h1 class="single-service__title"><?php the_title(); ?></h1>
+						<h1 class="single-service__title">
+							<?php
+							if ( get_field( 'hero_title' ) ) {
+								echo esc_html( (string) get_field( 'hero_title' ) );
+							} else {
+								the_title();
+							}
+							?>
+						</h1>
 						<?php if ( get_field( 'intro' ) ) : ?>
 							<p class="single-service__intro"><?php echo esc_html( (string) get_field( 'intro' ) ); ?></p>
 						<?php endif; ?>

@@ -36,6 +36,13 @@
 			"new_lines": ""
 		},
 		{
+			"key": "field_service_hero_title",
+			"label": "Hero Heading (Single Page)",
+			"name": "hero_title",
+			"type": "text",
+			"instructions": "Optional. Replaces the post title in the H1 on this service's own page only. Cards and listings keep using the post title."
+		},
+		{
 			"key": "field_service_intro",
 			"label": "Intro Text (Single Page)",
 			"name": "intro",
@@ -207,5 +214,5 @@
 	"instruction_placement": "label",
 	"active": true,
 	"show_in_rest": 0,
-	"modified": 1756430000
+	"modified": 1756430100
 }
