@@ -1,9 +1,11 @@
 import "./scss/single-project.scss";
 import { initializeProjectAbout } from "./js/modules/ProjectAbout";
 import { wireLightboxGroup } from "./js/modules/Lightbox";
+import { initializeProjectVideo } from "./js/modules/ProjectVideo";
 
 document.addEventListener("DOMContentLoaded", () => {
 	initializeProjectAbout();
+	initializeProjectVideo();
 
 	// Gallery slides as one group; the featured image opens on its own.
 	wireLightboxGroup(

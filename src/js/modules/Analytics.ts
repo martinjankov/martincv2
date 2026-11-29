@@ -105,6 +105,8 @@ export class Analytics {
 			this.send("share_click", { network: "copy_link", place: this.placeOf(button) });
 		} else if (button.matches("[data-about-open]")) {
 			this.send("project_about_open", { project: this.slugOf(window.location.pathname) });
+		} else if (button.matches("[data-video-play]")) {
+			this.send("project_video_play", { project: this.slugOf(window.location.pathname) });
 		}
 	}
 

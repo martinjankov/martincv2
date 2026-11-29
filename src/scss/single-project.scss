@@ -310,6 +310,96 @@
 		margin-top: 3.5rem;
 	}
 
+	// Case study video: a cover with a play button until the visitor presses it.
+	&__video {
+		position: relative;
+		margin-top: 1.5rem;
+		aspect-ratio: 16 / 9;
+		border-radius: 1rem;
+		border: 1px solid hsl(var(--border) / .5);
+		overflow: hidden;
+		background: hsl(var(--foreground) / .9);
+		box-shadow: var(--shadow-card);
+	}
+
+	&__video-play {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid hsl(var(--primary));
+			outline-offset: -3px;
+		}
+
+		&:hover .single-project__video-icon,
+		&:focus-visible .single-project__video-icon {
+			transform: scale(1.08);
+			box-shadow: var(--shadow-elegant);
+		}
+	}
+
+	&__video-poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&__video-icon {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		border-radius: 50%;
+		background: hsl(var(--primary));
+		color: hsl(var(--primary-foreground));
+		box-shadow: var(--shadow-card);
+		transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s cubic-bezier(.4, 0, .2, 1);
+
+		svg {
+			margin-left: .2rem;
+			fill: currentColor;
+		}
+
+		@media (max-width: 639px) {
+			width: 3.25rem;
+			height: 3.25rem;
+
+			svg {
+				width: 22px;
+				height: 22px;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	&__video-player {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	&__video-note {
+		margin: .75rem 0 0;
+		font-size: .8125rem;
+		color: hsl(var(--muted-foreground));
+	}
+
 	&__section-title {
 		margin: 0;
 		font-size: 1.5rem;

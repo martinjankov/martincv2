@@ -47,6 +47,20 @@ class Utility {
 	}
 
 	/**
+	 * The video ID in a YouTube address, or an empty string when it is not one.
+	 *
+	 * Accepts watch, share (youtu.be), embed, shorts and live addresses.
+	 *
+	 * @param string $url A YouTube address.
+	 * @return string The 11-character video ID.
+	 */
+	public static function youtube_id( string $url ): string {
+		$pattern = '~^https?://(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?:[?&#/]|$)~';
+
+		return preg_match( $pattern, trim( $url ), $matches ) ? $matches[1] : '';
+	}
+
+	/**
 	 * Echo an inline Lucide SVG icon by name, escaped via kses_svg.
 	 *
 	 * @param string $name Icon name.
@@ -116,6 +130,7 @@ class Utility {
 			'share-2'        => '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>',
 			'link'           => '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>',
 			'mail'           => '<rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>',
+			'play'           => '<path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"></path>',
 			'external-link'  => '<path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>',
 			'calendar'       => '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>',
 			'arrow-up-right' => '<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>',

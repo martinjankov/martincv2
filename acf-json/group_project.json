@@ -52,6 +52,32 @@
 			"placeholder": "https://"
 		},
 		{
+			"key": "field_project_video",
+			"label": "YouTube Video",
+			"name": "project_video",
+			"type": "url",
+			"instructions": "Optional. A YouTube address (watch, youtu.be or shorts). Shown as a \"See it in action\" section; YouTube loads only when the visitor presses play.",
+			"placeholder": "https://www.youtube.com/watch?v="
+		},
+		{
+			"key": "field_project_video_poster",
+			"label": "Video Cover Image",
+			"name": "project_video_poster",
+			"type": "image",
+			"return_format": "id",
+			"preview_size": "medium",
+			"library": "all",
+			"instructions": "Optional 16:9 picture shown before the video plays. Without one, the featured image is used.",
+			"conditional_logic": [
+				[
+					{
+						"field": "field_project_video",
+						"operator": "!=empty"
+					}
+				]
+			]
+		},
+		{
 			"key": "field_project_is_plugin",
 			"label": "WordPress.org Plugin",
 			"name": "is_plugin",
@@ -194,5 +220,5 @@
 	"instruction_placement": "label",
 	"active": true,
 	"show_in_rest": 0,
-	"modified": 1756431000
+	"modified": 1795984555
 }

@@ -130,6 +130,40 @@ while ( have_posts() ) :
 					</div>
 				<?php endif; ?>
 
+				<?php
+				$martincv_video = Utility::youtube_id( (string) get_field( 'project_video' ) );
+				if ( $martincv_video ) :
+					$martincv_poster = (int) get_field( 'project_video_poster' );
+					if ( ! $martincv_poster ) {
+						$martincv_poster = (int) get_post_thumbnail_id();
+					}
+					?>
+					<section class="single-project__section">
+						<h2 class="single-project__section-title"><?php esc_html_e( 'See it in action', 'martincv' ); ?></h2>
+						<div class="single-project__video" data-video="<?php echo esc_attr( $martincv_video ); ?>" data-video-title="<?php the_title_attribute(); ?>">
+							<?php /* translators: %s: project title. */ ?>
+							<button type="button" class="single-project__video-play" data-video-play aria-label="<?php echo esc_attr( sprintf( __( 'Play the video about %s', 'martincv' ), get_the_title() ) ); ?>">
+								<?php
+								if ( $martincv_poster ) {
+									echo wp_get_attachment_image(
+										$martincv_poster,
+										'large',
+										false,
+										array(
+											'class'   => 'single-project__video-poster',
+											'alt'     => '',
+											'loading' => 'lazy',
+										)
+									);
+								}
+								?>
+								<span class="single-project__video-icon"><?php Utility::icon( 'play', 30 ); ?></span>
+							</button>
+						</div>
+						<p class="single-project__video-note"><?php esc_html_e( 'The video plays from YouTube.', 'martincv' ); ?></p>
+					</section>
+				<?php endif; ?>
+
 				<?php if ( get_field( 'challenge' ) ) : ?>
 					<section class="single-project__section">
 						<h2 class="single-project__section-title"><?php esc_html_e( 'The challenge', 'martincv' ); ?></h2>
