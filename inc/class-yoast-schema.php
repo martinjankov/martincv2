@@ -80,6 +80,11 @@ class Yoast_Schema {
 		if ( is_singular( 'project' ) ) {
 			$graph[] = $this->get_case_study_schema();
 
+			$video = $this->get_video_schema();
+			if ( $video ) {
+				$graph[] = $video;
+			}
+
 			$software = $this->get_software_schema();
 			if ( $software ) {
 				$graph[] = $software;
@@ -188,7 +193,8 @@ class Yoast_Schema {
 		$person = array(
 			'@type'    => 'Person',
 			'@id'      => home_url( '/#person' ),
-			'name'     => get_bloginfo( 'name' ),
+			// The person's own name, not the site's ("MartinCV").
+			'name'     => (string) apply_filters( 'martincv_person_name', 'Martin Jankov' ),
 			'url'      => home_url( '/' ),
 			'jobTitle' => __( 'WordPress Developer', 'martincv' ),
 			'worksFor' => array( '@id' => home_url( '/#organization' ) ),
@@ -331,8 +337,9 @@ class Yoast_Schema {
 			'articleSection'   => 'Case Study',
 		);
 
+		// Yoast already describes the featured image in full as #primaryimage.
 		if ( has_post_thumbnail() ) {
-			$schema['image'] = (string) get_the_post_thumbnail_url( null, 'large' );
+			$schema['image'] = array( '@id' => get_permalink() . '#primaryimage' );
 		}
 
 		$tech = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) get_field( 'tech' ) ) ) );
@@ -340,15 +347,83 @@ class Yoast_Schema {
 			$schema['keywords'] = implode( ', ', $tech );
 		}
 
-		$client = (string) get_field( 'client' );
-		if ( $client ) {
+		// A real client is what the case study is about; "Own product" is not an organization.
+		$client = trim( (string) get_field( 'client' ) );
+		if ( $client && ! $this->is_own_product( $client ) ) {
 			$schema['about'] = array(
 				'@type' => 'Organization',
 				'name'  => $client,
 			);
 		}
 
+		if ( $this->get_video_id() ) {
+			$schema['video'] = array( '@id' => get_permalink() . '#video' );
+		}
+
 		return $schema;
+	}
+
+	/**
+	 * Whether the "Client" field names one of my own products rather than a client.
+	 *
+	 * @param string $client The Client field.
+	 * @return bool
+	 */
+	private function is_own_product( string $client ): bool {
+		return in_array( strtolower( $client ), array( 'own product', 'own project', 'personal project' ), true );
+	}
+
+	/**
+	 * The case study's YouTube video ID, or an empty string.
+	 *
+	 * @return string
+	 */
+	private function get_video_id(): string {
+		return Utility::youtube_id( (string) get_field( 'project_video' ) );
+	}
+
+	/**
+	 * VideoObject for the case study's YouTube video.
+	 *
+	 * The date the case study was published stands in for the upload date,
+	 * which the theme does not know.
+	 *
+	 * @return array|null
+	 */
+	private function get_video_schema(): ?array {
+		$id = $this->get_video_id();
+		if ( ! $id ) {
+			return null;
+		}
+
+		$poster = (int) get_field( 'project_video_poster' );
+		if ( ! $poster ) {
+			$poster = (int) get_post_thumbnail_id();
+		}
+
+		$thumbnails = array_values(
+			array_filter(
+				array(
+					$poster ? (string) wp_get_attachment_image_url( $poster, 'full' ) : '',
+					"https://i.ytimg.com/vi/{$id}/hqdefault.jpg",
+				)
+			)
+		);
+
+		return array(
+			'@type'        => 'VideoObject',
+			'@id'          => get_permalink() . '#video',
+			/* translators: %s: project title. */
+			'name'         => sprintf( __( '%s: case study video', 'martincv' ), get_the_title() ),
+			'description'  => wp_strip_all_tags( (string) get_field( 'short_description' ) ),
+			'thumbnailUrl' => $thumbnails,
+			'uploadDate'   => get_the_date( 'c' ),
+			'embedUrl'     => "https://www.youtube.com/embed/{$id}",
+			'url'          => "https://www.youtube.com/watch?v={$id}",
+			'author'       => array( '@id' => home_url( '/#person' ) ),
+			'publisher'    => array( '@id' => home_url( '/#organization' ) ),
+			'isPartOf'     => array( '@id' => get_permalink() ),
+		);
 	}
 
 	/**
